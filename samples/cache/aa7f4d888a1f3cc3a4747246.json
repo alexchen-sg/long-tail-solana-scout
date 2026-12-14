@@ -1,0 +1,1 @@
+{"_fetched_at": "2026-12-14T03:04:56+00:00", "url": "https://api.mainnet-beta.solana.com", "body": {"jsonrpc": "2.0", "result": {"context": {"apiVersion": "4.5.0", "slot": 481252706}, "value": {"amount": "979930408269158211", "decimals": 9, "uiAmount": 979930408.2691582, "uiAmountString": "979930408.269158211"}}, "id": 1}}

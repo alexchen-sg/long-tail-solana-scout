@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long Tail Scout — Solana token due-diligence agent</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:920px;margin:2rem auto;padding:0 1rem;background:#0b1020;color:#e6e9f5;line-height:1.55}
+h1{font-size:1.9rem} .sub{color:#9aa3c7} code{background:#1a2140;padding:.15rem .4rem;border-radius:6px}
+pre{background:#11172e;border:1px solid #26305c;border-radius:12px;padding:1rem;overflow:auto;white-space:pre-wrap;font-size:.82rem}
+.card{background:#11172e;border:1px solid #26305c;border-radius:12px;padding:1rem 1.2rem;margin:1rem 0}
+a{color:#7dd3fc} .badge{display:inline-block;background:#14532d;color:#bbf7d0;border-radius:999px;padding:.1rem .6rem;font-size:.8rem}
+</style></head><body>
+<h1>Long Tail Scout</h1>
+<p class="sub">An autonomous due-diligence agent for Solana long-tail tokens — CoinGecko market data,
+verified against Solana mainnet ground truth. Every number in its memo is traceable to a source URL and fetch time.</p>
+<p><span class="badge">CoinGecko × Superteam Long Tail · AI Agents track</span></p>
+<div class="card"><h2>Run it yourself (no keys, no installs)</h2>
+<pre>git clone https://github.com/alexchen-sg/long-tail-solana-scout
+cd long-tail-solana-scout
+python3 scout.py DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 --out report.md
+# offline replay of the bundled sample:
+python3 scout.py DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 --offline --cache-dir samples/cache --out report.md</pre>
+<p>Python 3.10+ standard library only. Optional free CoinGecko Demo key via <code>.env</code> (see README).</p></div>
+<h2>Live sample memo — BONK</h2><pre># Long Tail Scout memo — Bonk (BONK)
+
+- Mint: `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`
+- Generated: 2026-12-14T03:04:36+00:00 (UTC)
+- **Risk score: 25/100 — ELEVATED RISK**
+
+## What the agent did
+1. Target looks like a Solana mint: `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`
+2. CoinGecko: Bonk (BONK), rank 158, price $0.0000019, market cap $167.52M
+3. Found 10 pools (top page); deepest is Bonk / SOL on orca with $182.77K reserve; combined reserve $529.91K (top-10 pools only; CEX liquidity not included)
+4. On-chain: supply 87,994,253,397,865, decimals 5, mint authority renounced, freeze authority renounced
+
+## Key numbers (each traceable to Sources below)
+
+| Metric | Value |
+|---|---|
+| Price | $0.0000019 |
+| Market cap | $167.52M |
+| FDV | $167.52M |
+| Total DEX reserve (liquidity) | $529.91K |
+| Liquidity / market cap | 0.32% |
+| 24h volume | $11.31M |
+| On-chain supply | 87,994,253,397,865 |
+| Mint authority | renounced (null) |
+| Freeze authority | renounced (null) |
+| Top-1 / top-10 holder share | unavailable (RPC rate limit) |
+
+## Risk reasons
+- +25 Liquidity is only 0.3% of market cap — exits move price hard
+- +0 CoinGecko supply matches on-chain supply (cross-check passed)
+
+## Pools (CoinGecko onchain)
+
+| Pool | DEX | Reserve | 24h volume | 24h price Δ | Created |
+|---|---|---|---|---|---|
+| Bonk / SOL | orca | $182.77K | $67.76K | +0.8% | 2026-05-01T00:00:04Z |
+| Bonk / USDC | meteora | $146.42K | $34.47K | +0.7% | 2026-05-01T01:08:20Z |
+| Bonk / USDC | zerofi | $57.29K | $43.21K | +0.1% | 2026-06-16T19:28:58Z |
+| Bonk / SOL | orca | $45.42K | $2.03K | +0.2% | 2023-07-05T14:33:04Z |
+| Bonk / SOL | meteora | $16.72K | $1.62K | -0.2% | 2024-03-19T03:11:43Z |
+| Bonk / USDC | orca | $30.10K | $344.27 | +1.5% | 2023-07-05T14:33:05Z |
+| Bonk / SOL 0.25% | raydium-clmm | $18.89K | $443.87 | +1.0% | 2024-02-08T02:04:35Z |
+| Bonk / USDC | raydium | $19.08K | $427.85 | +0.6% | 2023-01-05T08:16:55Z |
+| Bonk / SOL | meteora | $4.96K | $898.57 | +0.3% | 2024-03-19T03:11:43Z |
+| Bonnie / Bonk | raydium | $8.26K | $459.55 | +0.4% | 2026-10-20T14:45:03Z |
+
+## Caveats
+- Holder concentration unavailable this run (offline and no cache for Solana getTokenLargestAccounts: https://api.mainnet-beta.solana.com); public RPC rate-limits this call — re-run or set SOLANA_RPC_URL to your own endpoint
+
+## Sources
+
+- CoinGecko coin by Solana contract — https://api.coingecko.com/api/v3/coins/solana/contract/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?localization=false&amp;tickers=false&amp;community_data=false&amp;developer_data=false (cache, fetched 2026-12-14T02:56:57+00:00)
+- CoinGecko GeckoTerminal pools — https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?page=1 (cache, fetched 2026-12-14T02:57:01+00:00)
+- Solana getAccountInfo(mint) — https://api.mainnet-beta.solana.com (cache, fetched 2026-12-14T02:57:04+00:00)
+- Solana getTokenSupply — https://api.mainnet-beta.solana.com (cache, fetched 2026-12-14T02:57:08+00:00)
+- Solana getSignaturesForAddress(mint) — https://api.mainnet-beta.solana.com (cache, fetched 2026-12-14T02:58:08+00:00)
+
+_Data by CoinGecko (https://www.coingecko.com) and Solana mainnet RPC. Not financial advice._
+</pre>
+<h2>Live sample memo — POPCAT</h2><pre># Long Tail Scout memo — Popcat (POPCAT)
+
+- Mint: `7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr`
+- Generated: 2026-12-14T03:05:20+00:00 (UTC)
+- **Risk score: 0/100 — LOWER RISK (still verify manually)**
+
+## What the agent did
+1. Target looks like a Solana mint: `7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr`
+2. CoinGecko: Popcat (POPCAT), rank 624, price $0.0244, market cap $23.88M
+3. Found 10 pools (top page); deepest is POPCAT / SOL on raydium with $1.96M reserve; combined reserve $2.47M (top-10 pools only; CEX liquidity not included)
+4. On-chain: supply 979,930,408, decimals 9, mint authority renounced, freeze authority renounced
+
+## Key numbers (each traceable to Sources below)
+
+| Metric | Value |
+|---|---|
+| Price | $0.0244 |
+| Market cap | $23.88M |
+| FDV | $23.88M |
+| Total DEX reserve (liquidity) | $2.47M |
+| Liquidity / market cap | 10.34% |
+| 24h volume | $3.06M |
+| On-chain supply | 979,930,408 |
+| Mint authority | renounced (null) |
+| Freeze authority | renounced (null) |
+| Top-1 / top-10 holder share | unavailable (RPC rate limit) |
+
+## Risk reasons
+- +0 CoinGecko supply matches on-chain supply (cross-check passed)
+
+## Pools (CoinGecko onchain)
+
+| Pool | DEX | Reserve | 24h volume | 24h price Δ | Created |
+|---|---|---|---|---|---|
+| POPCAT / SOL | raydium | $1.96M | $78.63K | -1.3% | 2023-12-12T22:00:11Z |
+| POPCAT / USDC | raydium | $440.77K | $23.21K | -1.1% | 2023-12-14T00:01:11Z |
+| POPCAT / Coinomi | orca | $42.10K | $401.99 | -2.8% | 2025-11-21T08:25:35Z |
+| POPCAT / SOL | orca | $8.34K | $244.61 | -1.5% | 2026-05-01T00:03:14Z |
+| POPDOG / POPCAT | stonkfun | $2.13K | $600.79 | +0.1% | 2026-11-04T17:24:33Z |
+| FWOG / POPCAT | meteora | $2.59K | $259.42 | +0.1% | 2024-09-08T11:34:00Z |
+| POPCAT / TOPCAT | raydium | $7.05K | $40.57 | +0.0% | 2026-09-18T23:11:51Z |
+| POPCAT / USDC | orca | $1.28K | $204.22 | -1.3% | 2024-03-13T18:35:02Z |
+| POPCAT / SPX | raydium | $2.76K | $74.10 | -1.1% | 2024-06-04T02:32:00Z |
+| POPCAT / SOL | orca | $4.04K | $17.05 | -2.4% | 2023-12-16T04:53:02Z |
+
+## Caveats
+- Holder concentration unavailable this run (Solana getTokenLargestAccounts HTTP 308 for https://api.mainnet-beta.solana.com); public RPC rate-limits this call — re-run or set SOLANA_RPC_URL to your own endpoint
+
+## Sources
+
+- CoinGecko coin by Solana contract — https://api.coingecko.com/api/v3/coins/solana/contract/7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr?localization=false&amp;tickers=false&amp;community_data=false&amp;developer_data=false (live, fetched 2026-12-14T03:04:44+00:00)
+- CoinGecko GeckoTerminal pools — https://api.geckoterminal.com/api/v2/networks/solana/tokens/7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr/pools?page=1 (live, fetched 2026-12-14T03:04:48+00:00)
+- Solana getAccountInfo(mint) — https://api.mainnet-beta.solana.com (live, fetched 2026-12-14T03:04:52+00:00)
+- Solana getTokenSupply — https://api.mainnet-beta.solana.com (live, fetched 2026-12-14T03:04:56+00:00)
+- Solana getSignaturesForAddress(mint) — https://api.mainnet-beta.solana.com (live, fetched 2026-12-14T03:05:20+00:00)
+
+_Data by CoinGecko (https://www.coingecko.com) and Solana mainnet RPC. Not financial advice._
+</pre>
+<p class="sub">Data by <a href="https://www.coingecko.com">CoinGecko</a> and Solana mainnet RPC. Not financial advice.</p>
+</body></html>
